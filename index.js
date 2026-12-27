@@ -1,9 +1,9 @@
 // =====================================================
 // CONTACT CONFIG — RISE AND STAR LEGACY FZ-LLC
 // =====================================================
-const WHATSAPP_NUMBER = "971525827012";  // No + or spaces
-const LANDLINE_NUMBER = "072041461"; 
-const DISPLAY_PHONE = "+971525827012"; 
+const WHATSAPP_NUMBER = "971525827012"; // No + or spaces
+const LANDLINE_NUMBER = "072041461";
+const DISPLAY_PHONE = "+971525827012";
 const CONTACT_EMAIL = "info@risestarlegacy.com";
 
 const SERVICES = [
@@ -11,6 +11,7 @@ const SERVICES = [
     name: "Hair Styling & Treatments",
     category: "hair",
     duration: "45–90 mins",
+    image: "Hair_Styling_Treatments.jpg",
     description:
       "Blowdry, waves, straightening, deep conditioning, and salon hair treatments at home.",
   },
@@ -18,6 +19,7 @@ const SERVICES = [
     name: "Luxury Manicure & Pedicure",
     category: "nails",
     duration: "60–75 mins",
+    image: "Luxury_Manicure_Pedicure.jpg",
     description:
       "Classic, gel, and spa mani-pedi using fully sterilized tools and premium polishes.",
   },
@@ -25,6 +27,7 @@ const SERVICES = [
     name: "Facials & Advanced Skincare",
     category: "facial",
     duration: "60 mins",
+    image: "Facials_Advanced_Skincare.jpg",
     description:
       "Deep cleansing, hydration, and glow facials tailored to your skin type.",
   },
@@ -32,6 +35,7 @@ const SERVICES = [
     name: "Henna & Bridal Makeup",
     category: "bridal",
     duration: "90–180 mins",
+    image: "Henna_Bridal_Makeup.jpg",
     description:
       "Elegant bridal, party, and event makeup along with detailed henna artistry.",
   },
@@ -39,6 +43,7 @@ const SERVICES = [
     name: "Body Massage & Spa",
     category: "spa",
     duration: "60 mins",
+    image: "Body_Massage_Spa.jpg",
     description:
       "Relaxing full-body aromatherapy and stress-relief massage in the comfort of your home.",
   },
@@ -46,6 +51,7 @@ const SERVICES = [
     name: "Waxing & Threading",
     category: "spa",
     duration: "30–60 mins",
+    image: "Waxing_Threading.jpg",
     description:
       "Gentle full-body waxing, eyebrow shaping, and facial threading by female specialists.",
   },
@@ -94,16 +100,27 @@ function renderServices(filter = "all") {
     .map(
       (s) => `
       <article class="service-card">
-        <div>
-          <div class="service-cat">${s.category}</div>
-          <h3>${s.name}</h3>
-          <p>${s.description}</p>
+        <div class="service-media">
+          <img
+            src="${s.image}"
+            alt="${s.name}"
+            loading="lazy"
+            decoding="async"
+            onerror="this.closest('.service-media').classList.add('is-missing'); this.remove();"
+          />
         </div>
-        <div class="service-footer">
-          <span class="service-duration">${s.duration}</span>
-          <button class="btn btn-gold btn-sm" onclick="openBookingModal('${s.name}')">
-            Book Now
-          </button>
+        <div class="service-body">
+          <div>
+            <div class="service-cat">${s.category}</div>
+            <h3>${s.name}</h3>
+            <p>${s.description}</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-duration">${s.duration}</span>
+            <button class="btn btn-gold btn-sm" onclick="openBookingModal('${s.name}')">
+              Book Now
+            </button>
+          </div>
         </div>
       </article>
     `,
