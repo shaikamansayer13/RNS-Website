@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Rise and Star Legacy | Luxury Home-Service Beauty in Ras Al Khaimah
+    </title>
+    <meta
+      name="description"
+      content="Rise and Star Legacy FZ-LLC brings luxury salon, hair, nails, facials, bridal makeup, and spa services straight to your home or villa in Ras Al Khaimah."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <!-- Browser Tab Favicon -->
+  <link rel="icon" type="image/jpeg" href="Images/logo.jpeg" />
+  <link rel="apple-touch-icon" href="Images/logo.jpeg" />
+  </head>
+  <body>
+    <!-- Header / Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-inner">
+        <a href="#home" class="brand">
+          <div class="brand-logo-wrap">
+            <img
+              src="Images/logo.jpeg"
+              alt="Rise and Star Legacy Logo"
+              class="brand-logo-img"
+              onerror="
+                this.style.display = 'none';
+                this.nextElementSibling.style.display = 'flex';
+              "
+            />
+            <span class="logo-fallback">RSL</span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title">Rise and Star</span>
+            <span class="brand-sub">Legacy | FZ-LLC</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+          <a href="#services">Services</a>
+          <a href="#areas">Areas Covered</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-gold btn-sm" onclick="openBookingModal()">
+            Book at Home
+          </button>
+          <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-glow"></div>
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="eyebrow">Ras Al Khaimah's Premier Mobile Salon</span>
+          <h1>Luxury Beauty Services <span>at Your Doorstep</span></h1>
+          <p class="hero-tagline">Building Legacies. Raising Stars.</p>
+          <p class="hero-desc">
+            Salon-quality hair styling, manicure & pedicure, facials, henna,
+            bridal makeup, and relaxing spa treatments — delivered straight to
+            your villa or home across RAK.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-gold" onclick="openBookingModal()">
+              Book via WhatsApp
+            </button>
+            <a href="#services" class="btn btn-outline">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-card">
+            <div class="hero-card-badge">Home & Villa Visits</div>
+            <h3>Licensed Female Specialists</h3>
+            <p>
+              Fully sanitized equipment, premium salon brands, and doorstep
+              comfort in every neighborhood of Ras Al Khaimah.
+            </p>
+            <div class="hero-stats">
+              <div>
+                <strong>100%</strong>
+                <span>Female Staff</span>
+              </div>
+              <div>
+                <strong>RAK</strong>
+                <span>All Areas</span>
+              </div>
+              <div>
+                <strong>VIP</strong>
+                <span>Home Service</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="trust-strip">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <span class="trust-icon">♛</span>
+          <span>Licensed Female Therapists</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✦</span>
+          <span>Premium Salon Brands</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">✓</span>
+          <span>Fully Sanitized Equipment</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-icon">◈</span>
+          <span>Serving All of RAK</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Signature Menu</span>
+          <h2>Our Exclusive Mobile Services</h2>
+          <p>
+            Select a category below to filter our luxury home beauty treatments.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" id="filterBar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="hair">Hair</button>
+          <button class="filter-btn" data-filter="nails">Nails</button>
+          <button class="filter-btn" data-filter="facial">Facials</button>
+          <button class="filter-btn" data-filter="bridal">
+            Henna & Bridal
+          </button>
+          <button class="filter-btn" data-filter="spa">Spa & Waxing</button>
+        </div>
+
+        <div class="services-grid" id="servicesGrid">
+          <!-- Populated cleanly via index.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Service Areas Section -->
+    <section class="section section-alt" id="areas">
+      <div class="container areas-grid">
+        <div class="areas-content reveal">
+          <span class="eyebrow">Coverage</span>
+          <h2>Serving All of Ras Al Khaimah</h2>
+          <p>
+            Select your neighborhood to pre-fill your WhatsApp booking request.
+            Direct villa and apartment visits available daily.
+          </p>
+          <div class="area-pills" id="areaPills">
+            <!-- Populated via index.js -->
+          </div>
+        </div>
+
+        <div class="areas-card reveal">
+          <h3>Need a Visit Outside Listed Areas?</h3>
+          <p>
+            We also accommodate group bookings, bridal parties, and custom
+            locations across RAK. Send us your live location on WhatsApp for
+            quick confirmation.
+          </p>
+          <button class="btn btn-gold" onclick="openBookingModal()">
+            Check Availability
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Simple Process</span>
+          <h2>How It Works</h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num">1</div>
+            <h3>Select Service & Schedule</h3>
+            <p>
+              Pick your desired beauty treatments, RAK area, and preferred date
+              & time.
+            </p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">2</div>
+            <h3>Confirm on WhatsApp</h3>
+            <p>
+              Review the pre-filled booking message and send it directly to our
+              team for instant confirmation.
+            </p>
+          </div>
+          <div class="step-card reveal">
+            <div class="step-num">3</div>
+            <h3>Relax & Glow at Home</h3>
+            <p>
+              Our licensed female specialist arrives at your doorstep with
+              sanitized tools and premium products.
+            </p>
+          </div>
+        </div>
+
+        <div class="cta-banner reveal">
+          <div>
+            <h3>Prefer to Book Directly on WhatsApp?</h3>
+            <p>
+              Quick, seamless confirmation with our Ras Al Khaimah beauty
+              specialists.
+            </p>
+          </div>
+          <button class="btn btn-gold" onclick="openBookingModal()">
+            Send WhatsApp Request
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" id="contact">
+      <div class="container footer-inner">
+        <div>
+          <div class="brand-title">Rise and Star Legacy | FZ-LLC</div>
+          <p class="footer-tagline">Building Legacies. Raising Stars.</p>
+          <p class="footer-meta">
+            Ras Al Khaimah, United Arab Emirates •
+            <span id="displayPhone">
+              <a href="tel:+971525827012">Mobile: +971525827012 </a> •
+              <a href="tel:072041461">Landline: 072041461</a> •
+              <a href="mailto:info@risestarlegacy.com"
+                >Email: info@risestarlegacy.com</a
+              >
+            </span>
+          </p>
+        </div>
+        <div class="footer-copy">
+          &copy; <span id="year"></span> Rise and Star Legacy FZ-LLC. All rights
+          reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- Sticky Mobile Action Bar -->
+    <div class="mobile-bar">
+      <button class="btn btn-gold btn-block" onclick="openBookingModal()">
+        Book at Home via WhatsApp
+      </button>
+    </div>
+
+    <!-- WhatsApp Booking Modal -->
+    <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+      <div class="modal">
+        <div class="modal-header">
+          <div>
+            <h3>Book at Home</h3>
+            <p>Fill in your details to open a pre-filled WhatsApp message.</p>
+          </div>
+          <button
+            class="modal-close"
+            id="closeModalBtn"
+            aria-label="Close modal"
+          >
+            &times;
+          </button>
+        </div>
+
+        <form id="bookingForm">
+          <div class="form-group">
+            <label for="clientName">Your Name</label>
+            <input
+              type="text"
+              id="clientName"
+              placeholder="e.g., Aisha"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="serviceSelect">Service</label>
+            <select id="serviceSelect" required></select>
+          </div>
+
+          <div class="form-group">
+            <label for="areaSelect">Ras Al Khaimah Area</label>
+            <select id="areaSelect" required></select>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="bookingDate">Preferred Date</label>
+              <input type="date" id="bookingDate" required />
+            </div>
+            <div class="form-group">
+              <label for="bookingTime">Preferred Time</label>
+              <input type="time" id="bookingTime" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-block">
+            Continue to WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <script src="index.js"></script>
+  </body>
+</html>
